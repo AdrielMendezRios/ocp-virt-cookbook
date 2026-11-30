@@ -65,6 +65,9 @@
     <a class="nav-link" href="architecture-overview.html">Architecture Overview</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="hosted-control-planes.html">Hosted Control Planes</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="install-openshift-virtualization.html">Install OpenShift Virtualization</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -87,6 +90,9 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="cloud-init-fundamentals.html">Cloud-init Fundamentals</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="cloud-init-deep-dive.html">Cloud-init Deep Dive</a>
   </li>
 </ul>
   </li>
@@ -128,6 +134,15 @@
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../storage/disk-io-tuning.html">Disk I/O Tuning</a>
   </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/storage-profiles.html">Storage Profiles</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/nfs-storage.html">NFS Storage for VMs</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../storage/live-migration-storage.html">Live Migration Storage</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -146,6 +161,9 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../networking/udn-primary-networks.html">UDN Primary Networks</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../networking/udn-deep-dive.html">UDN Deep Dive</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../networking/localnet-secondary.html">Localnet Secondary Networks with CUDN</a>
@@ -218,7 +236,7 @@
     <a class="nav-link" href="../vm-configuration/node-placement-affinity.html">Node Placement and Affinity</a>
   </li>
   <li class="nav-item" data-depth="2">
-    <a class="nav-link" href="../vm-configuration/hotplug-volumes-interfaces.html">Hotplug Volumes and Interfaces</a>
+    <a class="nav-link" href="../vm-configuration/hotplug-volumes-interfaces.html">Hotplug Volumes and Interfaces Deep Dive</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../vm-configuration/vm-templates.html">Virtual Machine Templates</a>
@@ -228,6 +246,12 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../vm-configuration/hyperconverged-configuration.html">HyperConverged Configuration</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../vm-configuration/scheduling-tolerations-taints.html">Scheduling with Tolerations and Taints</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../vm-configuration/vm-file-transfer.html">VM File Transfer</a>
   </li>
 </ul>
   </li>
@@ -257,6 +281,9 @@
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../performance/nested-virtualization.html">Nested Virtualization</a>
   </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../performance/windows-vm-optimization.html">Windows VM Optimization</a>
+  </li>
 </ul>
   </li>
 </ul>
@@ -274,6 +301,9 @@
     <a class="nav-link" href="../vm-lifecycle/custom-golden-images.html">Custom Golden Images</a>
   </li>
   <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../vm-lifecycle/automated-golden-image-pipeline.html">Automated Golden Image Pipeline</a>
+  </li>
+  <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../vm-lifecycle/windows-golden-images.html">Windows Golden Images</a>
   </li>
   <li class="nav-item" data-depth="2">
@@ -284,6 +314,9 @@
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../vm-lifecycle/vm-snapshots.html">VM Snapshots</a>
+  </li>
+  <li class="nav-item" data-depth="2">
+    <a class="nav-link" href="../vm-lifecycle/vm-export-import.html">VM Export and Import</a>
   </li>
   <li class="nav-item" data-depth="2">
     <a class="nav-link" href="../vm-lifecycle/boot-order-boot-sources.html">VM Boot Order and Boot Sources</a>
@@ -442,6 +475,11 @@
                               ┌──────────────────┐
                               │  Cloud-init      │
                               │  Fundamentals    │
+                              └────────┬─────────┘
+                                       ▼
+                              ┌──────────────────┐
+                              │  Cloud-init      │
+                              │  Deep Dive       │
                               └──────────────────┘</pre>
 </div>
 </div>
@@ -522,6 +560,9 @@ Already have the operator installed? Skip directly to <a href="default-storage-c
 <li>
 <p>Cloud-init fundamentals and VM initialization patterns</p>
 </li>
+<li>
+<p>Advanced cloud-init provisioning, networking, and troubleshooting</p>
+</li>
 </ul>
 </div>
 </div>
@@ -594,6 +635,10 @@ Already have the operator installed? Skip directly to <a href="default-storage-c
 <dt class="hdlist1"><a href="cloud-init-fundamentals.html" class="xref page">Cloud-init Fundamentals for OpenShift Virtualization VMs</a></dt>
 <dd>
 <p>Learn cloud-init fundamentals, execution stages, common modules, and how to embed cloud-init configuration in VirtualMachine manifests.</p>
+</dd>
+<dt class="hdlist1"><a href="cloud-init-deep-dive.html" class="xref page">Cloud-init Deep Dive for OpenShift Virtualization</a></dt>
+<dd>
+<p>Build on the fundamentals with advanced cloud-config, network-config v2, Kustomize, multipart user data, and troubleshooting patterns.</p>
 </dd>
 </dl>
 </div>
